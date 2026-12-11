@@ -1,12 +1,36 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Little Lemon - Bookings</title>
-    <link rel="stylesheet" href="/static/css/style.css">
-</head>
-<body>
-    <h1>Table Bookings</h1>
-    <div id="bookings"></div>
-    <script src="/static/js/bookings.js"></script>
-</body>
-</html>
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Little Lemon - Bookings{% endblock %}
+
+{% block content %}
+<h1>Table Bookings</h1>
+
+<div id="auth-status" class="notice"></div>
+
+<form id="booking-form" class="stacked-form">
+    <h2>New booking</h2>
+    <label>Table number
+        <input type="number" name="table_number" min="1" required>
+    </label>
+    <label>Number of guests
+        <input type="number" name="no_of_guests" min="1" value="2" required>
+    </label>
+    <label>Date and time
+        <input type="datetime-local" name="booking_date" required>
+    </label>
+    <label>Total amount
+        <input type="number" name="total_amount" min="0" step="0.01" value="0.00" required>
+    </label>
+    <button type="submit">Book table</button>
+</form>
+
+<h2>Current bookings</h2>
+<div id="bookings" class="list">
+    <p class="muted">Loading bookings&hellip;</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/bookings.js' %}"></script>
+{% endblock %}

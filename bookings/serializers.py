@@ -1,15 +1,26 @@
 from rest_framework import serializers
-from django.contrib.auth.models import User
-from .models import Book
+
+from .models import Booking
 
 
-class BookSerializer(serializers.ModelSerializer):
+class BookingSerializer(serializers.ModelSerializer):
+    # The customer is taken from the authenticated request, so it is read-only
+    # for API clients and exposed as a username.
+    customer = serializers.StringRelatedField(read_only=True)
+
     class Meta:
-        model = Book
-        fields = ['id', 'customer', 'table_number', 'total_amount', 'created_at']
+        model = Booking
+        fields = [
+            "id",
+            "customer",
+            "table_number",
+            "no_of_guests",
+            "booking_date",
+            "total_amount",
+            "created_at",
+        ]
 
-
-class CreateBookSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Book
-        fields = ['table_number', 'total_amount']
+    def validate_no_of_guests(self, value):
+        if value < 1:
+            raise serializers.ValidationError("There must be at least one guest.")
+        return value

@@ -1,6 +1,11 @@
-Django>=4.2,<5.0
-djangorestframework>=3.14
+# Core framework
+Django>=5.2,<7.0
+djangorestframework>=3.15
+
+# MySQL driver (the project uses MySQL by default)
 mysqlclient>=2.2
-django-cors-headers>=4.0
-django-filter>=23.0
-insomnia
+
+# Optional pure-Python MySQL driver fallback. Uncomment this line if
+# mysqlclient cannot be installed on your machine (for example because the
+# required C build tools are missing).
+# PyMySQL>=1.1

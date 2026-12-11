@@ -1,11 +1,20 @@
+from django.conf import settings
 from django.db import models
-from django.contrib.auth.models import User
 
 
 class Registration(models.Model):
-    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    """Extra profile information stored alongside a Django ``User``.
+
+    Passwords are intentionally *not* stored here: Django's auth system keeps
+    them hashed in ``auth_user``.
+    """
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="registration",
+    )
     email = models.EmailField()
-    password = models.CharField(max_length=128)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

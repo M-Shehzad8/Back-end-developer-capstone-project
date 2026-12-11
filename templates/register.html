@@ -1,17 +1,27 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Little Lemon - Register</title>
-    <link rel="stylesheet" href="/static/css/style.css">
-</head>
-<body>
-    <h1>Register</h1>
-    <form id="register-form">
-        <input type="text" name="username" placeholder="Username" required>
-        <input type="email" name="email" placeholder="Email" required>
-        <input type="password" name="password" placeholder="Password" required>
-        <button type="submit">Register</button>
-    </form>
-    <script src="/static/js/register.js"></script>
-</body>
-</html>
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Little Lemon - Register{% endblock %}
+
+{% block content %}
+<h1>Create an account</h1>
+<p>Registration returns an API token that is stored in your browser.</p>
+<form id="register-form" class="stacked-form">
+    <label>Username
+        <input type="text" name="username" autocomplete="username" required>
+    </label>
+    <label>Email
+        <input type="email" name="email" autocomplete="email" required>
+    </label>
+    <label>Password
+        <input type="password" name="password" autocomplete="new-password" required>
+    </label>
+    <button type="submit">Register</button>
+</form>
+<p class="muted">Already registered? <a href="/login/">Login here</a>.</p>
+<div id="register-message" class="notice"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/register.js' %}"></script>
+{% endblock %}

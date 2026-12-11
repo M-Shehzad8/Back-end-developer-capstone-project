@@ -1,16 +1,24 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Little Lemon - Login</title>
-    <link rel="stylesheet" href="/static/css/style.css">
-</head>
-<body>
-    <h1>Login</h1>
-    <form id="login-form">
-        <input type="text" name="username" placeholder="Username" required>
-        <input type="password" name="password" placeholder="Password" required>
-        <button type="submit">Login</button>
-    </form>
-    <script src="/static/js/login.js"></script>
-</body>
-</html>
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Little Lemon - Login{% endblock %}
+
+{% block content %}
+<h1>Login</h1>
+<p>Sign in to create and manage table bookings.</p>
+<form id="login-form" class="stacked-form">
+    <label>Username
+        <input type="text" name="username" autocomplete="username" required>
+    </label>
+    <label>Password
+        <input type="password" name="password" autocomplete="current-password" required>
+    </label>
+    <button type="submit">Login</button>
+</form>
+<p class="muted">No account yet? <a href="/register/">Register here</a>.</p>
+<div id="login-message" class="notice"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/login.js' %}"></script>
+{% endblock %}

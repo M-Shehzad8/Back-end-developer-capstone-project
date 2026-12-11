@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Little Lemon - Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Welcome to Little Lemon</h1>
+    <p>Fresh Mediterranean food, served with love.</p>
+</section>
+
+<section class="cards">
+    <article class="card">
+        <h2>Our Menu</h2>
+        <p>Browse the dishes and drinks we currently serve.</p>
+        <a class="button" href="/menu/">View the menu</a>
+    </article>
+    <article class="card">
+        <h2>Book a Table</h2>
+        <p>Reserve a table for lunch or dinner in a few clicks.</p>
+        <a class="button" href="/bookings/">Make a booking</a>
+    </article>
+    <article class="card">
+        <h2>Create an Account</h2>
+        <p>Register to manage your bookings through the API.</p>
+        <a class="button" href="/register/">Register</a>
+    </article>
+</section>
+
+<section class="api-info">
+    <h2>REST API</h2>
+    <p>The Little Lemon API is available under <code>/api/</code>:</p>
+    <ul>
+        <li><code>/api/menu-items/</code> &ndash; menu items (GET, POST)</li>
+        <li><code>/api/bookings/</code> &ndash; table bookings (GET, POST, PUT, DELETE)</li>
+        <li><code>/api/registration/</code> &ndash; user registration</li>
+        <li><code>/api/registration/login/</code> &ndash; obtain an auth token</li>
+        <li><code>/api/api-token-auth/</code> &ndash; token endpoint for Insomnia</li>
+    </ul>
+    <p><a class="button" href="/api/menu-items/">Open the browsable API</a></p>
+</section>
+{% endblock %}
